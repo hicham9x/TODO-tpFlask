@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Ma Liste de Tâches</h2>
+    
+    <form action="{{ url_for('add') }}" method="POST" class="add-form" id="addForm">
+        <input type="text" name="title" id="taskTitle" placeholder="Nouvelle tâche..." required>
+        <button type="submit">Ajouter</button>
+    </form>
+    
+    {% if tasks %}
+    <ul class="task-list">
+        {% for task in tasks %}
+        <li class="task-item {% if task.done %}completed{% endif %}">
+            <span class="task-title">{{ task.title }}</span>
+            
+            <div class="task-actions">
+                {% if not task.done %}
+                <a href="{{ url_for('done', task_id=task.id) }}" class="btn btn-complete">Terminer</a>
+                {% endif %}
+                <a href="{{ url_for('delete', task_id=task.id) }}" class="btn btn-delete" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette tâche ?');">Supprimer</a>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty-message">Aucune tâche pour le moment</p>
+    {% endif %}
+</div>
+{% endblock %}
